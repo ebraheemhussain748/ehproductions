@@ -1,9 +1,9 @@
 // Studio admin: dashboard, leads pipeline, reviews, prices, extra products, home page settings.
 // Data lives in Firestore: leads/*, reviews/*, and one public document site/public that the website reads.
-import './guard.js?v=99dd314d';
-import { fb, configured, ADMIN_EMAIL } from './firebase.js?v=99dd314d';
-import { CATEGORIES, ITEMS } from './data/catalog-data.js?v=99dd314d';
-import { icon } from './icons.js?v=99dd314d';
+import './guard.js?v=96630480';
+import { fb, configured, ADMIN_EMAIL } from './firebase.js?v=96630480';
+import { CATEGORIES, ITEMS } from './data/catalog-data.js?v=96630480';
+import { icon } from './icons.js?v=96630480';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

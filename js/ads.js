@@ -1,6 +1,6 @@
 // Ready-made ads page: shared header and footer, plus a sound toggle on each sample video.
 // Videos autoplay muted (browsers block sound until a tap); the button turns sound on for that clip only.
-import { initChrome } from './common.js?v=99dd314d';
+import { initChrome } from './common.js?v=96630480';
 
 initChrome({ page: 'ads' });
 

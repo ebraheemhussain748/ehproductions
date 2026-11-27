@@ -157,7 +157,9 @@ def page(name, title, desc, path, main, script, current='', extra='', body_extra
 TICK = ''.join(f'<li>{t}</li>' for t in ['Video ads', 'Shop signs', 'Websites', 'Logos', 'Flex banners', 'Visiting cards', 'Uniforms', 'Gifts', 'Music mixing', 'Apps'])
 HOME = f'''  <main id="main">
     <section class="hero" id="your-sign" aria-labelledby="hero-h">
+      <video class="hero__bg" data-play data-src="assets/visuals/hero-market.mp4" poster="assets/visuals/hero-market.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="hero__glow" aria-hidden="true"><i></i><i></i></div>
+      <p class="hero__bgnote" aria-hidden="true">Background film: AI-generated</p>
       <div class="wrap hero__grid">
         <div class="hero__copy">
           <p class="kicker hero__kicker">Signs · Video ads · Websites · Print</p>
@@ -208,21 +210,21 @@ HOME = f'''  <main id="main">
         </div>
         <div class="bento" data-stagger>
           <a class="svc svc--a" href="catalog?cat=video">
-            <span class="svc__frame"><img src="assets/story/rail-video.webp" alt="AI-generated frame: a founder filming her product on a turntable" width="720" height="1280" loading="lazy"></span>
+            <span class="svc__frame"><video data-play data-src="assets/visuals/restaurant.mp4" poster="assets/visuals/restaurant.jpg" muted loop playsinline preload="none" aria-label="AI-generated sample food ad: steam rising from a copper pot of biryani"></video></span><span class="film__ai">AI-generated</span>
             <span class="svc__go" data-icon="arrow"></span>
             <h3>Video ads</h3>
             <p>AI commercials, reels and product films.</p>
             <p class="svc__price" data-from="ai-generated-promotional-videos">From ₹3,000 per 15 to 30 s ad</p>
           </a>
           <a class="svc svc--b" href="catalog?cat=signage">
-            <span class="svc__frame"><img src="assets/story/rail-sign.webp" alt="AI-generated frame: a lit sweet shop sign above a busy street at night" width="720" height="1280" loading="lazy"></span>
+            <span class="svc__frame"><video data-play data-src="assets/visuals/hero-market.mp4" poster="assets/visuals/hero-market.jpg" muted loop playsinline preload="none" aria-label="AI-generated film: blank shop signs lighting up along a market street at night"></video></span><span class="film__ai">AI-generated</span>
             <span class="svc__go" data-icon="arrow"></span>
             <h3>Signs</h3>
             <p>Shop boards, glow signs, 3D letters and LED.</p>
             <p class="svc__price" data-from="shop-signboards">From ₹50 per sq ft</p>
           </a>
           <a class="svc svc--c" href="catalog?cat=websites">
-            <span class="svc__frame"><img src="assets/story/rail-web.webp" alt="This website on a phone screen" width="720" height="1280" loading="lazy"></span>
+            <span class="svc__frame svc__frame--phone"><video data-play data-src="assets/visuals/websites.mp4" poster="assets/visuals/websites.jpg" muted loop playsinline preload="none" aria-label="A screen recording of this website scrolling on a phone"></video></span>
             <span class="svc__go" data-icon="arrow"></span>
             <h3>Websites</h3>
             <p>Fast sites that bring in enquiries.</p>
@@ -247,6 +249,25 @@ HOME = f'''  <main id="main">
             <div><a class="btn btn--gold" href="catalog">Open the shop</a><a class="btn btn--line" href="plan" data-open-plan>Build my plan</a></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section samples" id="samples" aria-labelledby="samples-h">
+      <div class="wrap">
+        <div class="section__head" data-in>
+          <div><p class="kicker">AI ad samples</p><h2 id="samples-h" class="show--lg">An ad for every kind of shop.</h2></div>
+          <p class="lede">Short loops we made with AI tools for the businesses we serve, in Mathura and across India. Yours is made for your shop, with your product, name and offer.</p>
+        </div>
+        <div class="samples__rail" data-stagger>
+          <figure class="sample"><video data-play data-src="assets/visuals/jewellery.mp4" poster="assets/visuals/jewellery.jpg" muted loop playsinline preload="none" aria-label="AI-generated sample ad: a gold necklace sparkling on velvet"></video><span class="film__ai">AI-generated</span><figcaption><b>Jewellery</b> A gold necklace sparkling on velvet</figcaption></figure>
+          <figure class="sample"><video data-play data-src="assets/visuals/boutique.mp4" poster="assets/visuals/boutique.jpg" muted loop playsinline preload="none" aria-label="AI-generated sample ad: a silk saree unfolding"></video><span class="film__ai">AI-generated</span><figcaption><b>Boutique</b> A silk saree unfolding</figcaption></figure>
+          <figure class="sample"><video data-play data-src="assets/visuals/bakery.mp4" poster="assets/visuals/bakery.jpg" muted loop playsinline preload="none" aria-label="AI-generated sample ad: frosting piped onto a chocolate cake"></video><span class="film__ai">AI-generated</span><figcaption><b>Bakery</b> Frosting piped onto a chocolate cake</figcaption></figure>
+          <figure class="sample"><video data-play data-src="assets/visuals/restaurant.mp4" poster="assets/visuals/restaurant.jpg" muted loop playsinline preload="none" aria-label="AI-generated sample ad: steam rising from dum biryani"></video><span class="film__ai">AI-generated</span><figcaption><b>Restaurant</b> Steam rising from dum biryani</figcaption></figure>
+          <figure class="sample"><video data-play data-src="assets/visuals/gym.mp4" poster="assets/visuals/gym.jpg" muted loop playsinline preload="none" aria-label="AI-generated sample ad: a dumbbell set on a rack"></video><span class="film__ai">AI-generated</span><figcaption><b>Gym</b> A dumbbell set on a rack</figcaption></figure>
+          <figure class="sample"><video data-play data-src="assets/visuals/salon.mp4" poster="assets/visuals/salon.jpg" muted loop playsinline preload="none" aria-label="AI-generated sample ad: a styling chair turning in a lit salon"></video><span class="film__ai">AI-generated</span><figcaption><b>Salon</b> A styling chair turning in a lit salon</figcaption></figure>
+          <figure class="sample"><video data-play data-src="assets/visuals/realestate.mp4" poster="assets/visuals/realestate.jpg" muted loop playsinline preload="none" aria-label="AI-generated sample ad: a new villa lighting up at dusk"></video><span class="film__ai">AI-generated</span><figcaption><b>Real estate</b> A new villa lighting up at dusk</figcaption></figure>
+        </div>
+        <div class="samples__foot" data-in><a class="btn btn--gold" href="ads">See ad packages and prices</a><a class="btn btn--line" href="#contact">Ask for your shop's ad</a></div>
       </div>
     </section>
 
@@ -294,12 +315,6 @@ HOME = f'''  <main id="main">
       </div>
     </section>
 
-    <section class="section ads-teaser" aria-labelledby="adt-h">
-      <div class="wrap ads-teaser__row" data-in>
-        <div><p class="kicker">New · Ready-made ads</p><h2 id="adt-h" class="show--md">Scroll-stopping ads, fixed price.</h2><p class="lede">Cinematic UGC and ASMR ads for Reels and Shorts, made with AI. Launch prices till 31 December 2026, from ₹1,499.</p></div>
-        <a class="btn btn--gold" href="ads">See the packages</a>
-      </div>
-    </section>
 
     <section class="section" aria-labelledby="pop-h">
       <div class="wrap">

@@ -50,6 +50,16 @@ if (fine && !reduce) {
   }, { passive: true });
 }
 
+// Looping clips (video[data-play]): the file is attached only when the clip comes near the screen, and it
+// plays only while visible. Under "reduce motion" (or without IntersectionObserver) the poster stays.
+const clips = document.querySelectorAll('video[data-play]');
+if (clips.length && !reduce && 'IntersectionObserver' in window) {
+  const vo = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting: on }) => {
+    if (on) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause();
+  }), { rootMargin: '150px 0px' });
+  clips.forEach(v => vo.observe(v));
+}
+
 const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 24);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
