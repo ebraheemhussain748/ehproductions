@@ -157,29 +157,8 @@ def page(name, title, desc, path, main, script, current='', extra='', body_extra
 # camera move added in ffmpeg, labelled AI-generated.
 TICK = ''.join(f'<li>{t}</li>' for t in ['Video ads', 'Shop signs', 'Websites', 'Logos', 'Flex banners', 'Visiting cards', 'Uniforms', 'Gifts', 'Music mixing', 'Apps'])
 HOME = f'''  <main id="main">
-    <section class="section signfilm signfilm--top" id="signs-film" aria-labelledby="signs-h">
-      <div class="wrap">
-        <figure class="signfilm__frame">
-          <video data-play data-scenes data-src="assets/visuals/hero-signs.mp4" poster="assets/visuals/hero-signs.jpg" muted loop playsinline preload="none" aria-label="AI-generated film: a highway billboard, showroom letters, a jewellery shop board, a cafe neon sign and a street of glow signs at night"></video>
-          <figcaption class="film__ai">AI-generated</figcaption>
-        </figure>
-        <ol class="signfilm__steps" aria-label="Scenes in the film">
-          <li><button type="button" data-at="0" aria-current="true"><b>01</b> Highway billboard</button></li>
-          <li><button type="button" data-at="3.5"><b>02</b> Showroom 3D letters</button></li>
-          <li><button type="button" data-at="7"><b>03</b> Jewellery shop board</button></li>
-          <li><button type="button" data-at="10.5"><b>04</b> Cafe neon</button></li>
-          <li><button type="button" data-at="14"><b>05</b> Market glow signs</button></li>
-        </ol>
-        <div class="section__head" data-in>
-          <div><p class="kicker">Signs we make</p><h2 id="signs-h" class="show--lg">Wherever your customers look.</h2></div>
-          <p class="lede">Highway billboards, 3D letters for showrooms, jewellery shop boards, neon for cafes and glow signs for every shop in the market. We design it, make it and fit it.</p>
-        </div>
-        <div class="samples__foot" data-in><a class="btn btn--gold" href="catalog?cat=signage">See sign prices</a><a class="btn btn--line" href="#contact">Ask for your board</a></div>
-      </div>
-    </section>
-
     <section class="hero" id="your-sign" aria-labelledby="hero-h">
-      <video class="hero__bg" data-play data-src="assets/visuals/hero-street.mp4" poster="assets/visuals/hero-street.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <video class="hero__bg" data-play data-src="assets/visuals/hero-signs.mp4" poster="assets/visuals/hero-signs.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="hero__glow" aria-hidden="true"><i></i><i></i></div>
       <p class="hero__bgnote" aria-hidden="true">Background film: AI-generated</p>
       <div class="wrap hero__grid">
@@ -207,6 +186,27 @@ HOME = f'''  <main id="main">
         </figure>
       </div>
       <div class="ticker" aria-hidden="true"><ul>{TICK}</ul><ul>{TICK}</ul></div>
+    </section>
+
+    <section class="section signfilm" id="signs-film" aria-labelledby="signs-h">
+      <div class="wrap">
+        <div class="section__head" data-in>
+          <div><p class="kicker">Signs we make</p><h2 id="signs-h" class="show--lg">Wherever your customers look.</h2></div>
+          <p class="lede">Highway billboards, 3D letters for showrooms, jewellery shop boards, neon for cafes and glow signs for every shop in the market. We design it, make it and fit it.</p>
+        </div>
+        <figure class="signfilm__frame" data-in>
+          <video data-play data-scenes data-src="assets/visuals/hero-signs.mp4" poster="assets/visuals/hero-signs.jpg" muted loop playsinline preload="none" aria-label="AI-generated film: a highway billboard, showroom letters, a jewellery shop board, a cafe neon sign and a street of glow signs at night"></video>
+          <figcaption class="film__ai">AI-generated</figcaption>
+        </figure>
+        <ol class="signfilm__steps" aria-label="Scenes in the film">
+          <li><button type="button" data-at="0" aria-current="true"><b>01</b> Highway billboard</button></li>
+          <li><button type="button" data-at="3.5"><b>02</b> Showroom 3D letters</button></li>
+          <li><button type="button" data-at="7"><b>03</b> Jewellery shop board</button></li>
+          <li><button type="button" data-at="10.5"><b>04</b> Cafe neon</button></li>
+          <li><button type="button" data-at="14"><b>05</b> Market glow signs</button></li>
+        </ol>
+        <div class="samples__foot" data-in><a class="btn btn--gold" href="catalog?cat=signage">See sign prices</a><a class="btn btn--line" href="#contact">Ask for your board</a></div>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="story-h">
@@ -430,7 +430,7 @@ PLAYER = '''
   <script type="module" src="js/hero.js"></script>'''
 
 PRELOAD = '''
-  <link rel="preload" as="image" href="assets/visuals/hero-signs.jpg" fetchpriority="high">'''
+  <link rel="preload" as="image" href="assets/story/sign-dark.webp" fetchpriority="high">'''
 
 LD = '''
   <script type="application/ld+json">

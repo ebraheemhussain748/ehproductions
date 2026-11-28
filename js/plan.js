@@ -1,13 +1,13 @@
 // Plan page: plan?b=…&g=…&r=…&m=…&t=…&q=…  Shows the curated plan, or the questions when there are no answers yet.
-import { CONTACT } from './data/site-data.js?v=eb96e315';
-import { ITEMS } from './data/catalog-data.js?v=eb96e315';
-import { img } from './data/photos.js?v=eb96e315';
-import { icon } from './icons.js?v=eb96e315';
-import { fb } from './firebase.js?v=eb96e315';
-import { $, el, wa, initChrome, CAT, byId, productUrl, quote, ready, toast, store, recentlySent, markSent, cleanName, cleanPhone } from './common.js?v=eb96e315';
-import { card, addButton } from './shop.js?v=eb96e315';
-import { plan, labelOf, STEPS } from './planner.js?v=eb96e315';
-import { openQuiz, fromQuery } from './quiz.js?v=eb96e315';
+import { CONTACT } from './data/site-data.js?v=fadc183f';
+import { ITEMS } from './data/catalog-data.js?v=fadc183f';
+import { img } from './data/photos.js?v=fadc183f';
+import { icon } from './icons.js?v=fadc183f';
+import { fb } from './firebase.js?v=fadc183f';
+import { $, el, wa, initChrome, CAT, byId, productUrl, quote, ready, toast, store, recentlySent, markSent, cleanName, cleanPhone } from './common.js?v=fadc183f';
+import { card, addButton } from './shop.js?v=fadc183f';
+import { plan, labelOf, STEPS } from './planner.js?v=fadc183f';
+import { openQuiz, fromQuery } from './quiz.js?v=fadc183f';
 
 await ready;
 initChrome();

@@ -1,8 +1,8 @@
 // Catalog page: search, category and offline/online filters, sorting, currency, print.
-import { GROUPS, CATEGORIES, ITEMS, SOURCES } from './data/catalog-data.js?v=eb96e315';
-import { $, $$, el, wa, initChrome, CAT, ready } from './common.js?v=eb96e315';
-import { card, price, currency } from './shop.js?v=eb96e315';
-import { index, words as toWords, hit, norm } from './search.js?v=eb96e315';
+import { GROUPS, CATEGORIES, ITEMS, SOURCES } from './data/catalog-data.js?v=fadc183f';
+import { $, $$, el, wa, initChrome, CAT, ready } from './common.js?v=fadc183f';
+import { card, price, currency } from './shop.js?v=fadc183f';
+import { index, words as toWords, hit, norm } from './search.js?v=fadc183f';
 
 await ready;
 initChrome();

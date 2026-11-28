@@ -1,6 +1,6 @@
 // Legal pages (privacy, terms, licences, 404): shared header and footer, plus the photo credits list.
-import { initChrome, el } from './common.js?v=eb96e315';
-import { PHOTOS, credit } from './data/photos.js?v=eb96e315';
+import { initChrome, el } from './common.js?v=fadc183f';
+import { PHOTOS, credit } from './data/photos.js?v=fadc183f';
 
 initChrome({ page: 'legal' });
 

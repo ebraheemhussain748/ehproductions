@@ -1,7 +1,7 @@
 // "Build my plan" questions: a full-screen step-by-step form. On finish it opens the plan page with the answers.
-import { STEPS } from './planner.js?v=eb96e315';
-import { icon } from './icons.js?v=eb96e315';
-import { el, store } from './common.js?v=eb96e315';
+import { STEPS } from './planner.js?v=fadc183f';
+import { icon } from './icons.js?v=fadc183f';
+import { el, store } from './common.js?v=fadc183f';
 
 export const toQuery = a => {
   const p = new URLSearchParams();

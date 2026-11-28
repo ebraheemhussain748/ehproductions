@@ -1,7 +1,7 @@
 // Product cards and prices, shared by the home, shop and product pages.
-import { img } from './data/photos.js?v=eb96e315';
-import { icon } from './icons.js?v=eb96e315';
-import { el, wa, CAT, quote, productUrl, store, toast } from './common.js?v=eb96e315';
+import { img } from './data/photos.js?v=fadc183f';
+import { icon } from './icons.js?v=fadc183f';
+import { el, wa, CAT, quote, productUrl, store, toast } from './common.js?v=fadc183f';
 
 export const currency = {
   get: () => (store.get('cur', 0) ? 1 : 0),
