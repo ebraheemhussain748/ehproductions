@@ -897,3 +897,8 @@ a.fact__v { color: var(--gold-hi); text-decoration: none; }
 .signfilm__steps button:hover { color: var(--ink); }
 .signfilm__steps button[aria-current="true"] { border-color: var(--gold-line); color: var(--ink); background: color-mix(in oklab, var(--gold) 12%, var(--surface)); }
 @media (max-width: 720px) { .signfilm__steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .signfilm__steps li { scroll-snap-align: start; } }
+/* 28 Nov: the signs film opens the home page, right under the nav; the lit-board hero follows it. */
+.signfilm--top { padding: calc(var(--nav-h) + clamp(20px, 3vh, 32px)) 0 clamp(48px, 7vw, 88px); }
+.signfilm--top .signfilm__frame video { max-height: max(300px, calc(100svh - var(--nav-h) - 150px)); }
+.signfilm--top .section__head { margin-top: clamp(32px, 5vw, 56px); }
+.signfilm--top + .hero { padding-top: clamp(44px, 7vh, 80px); border-radius: var(--r-xl); }
