@@ -1,6 +1,6 @@
 // Home hero: the visitor types a shop name and it appears on the lit board in the photo.
 // The name is a real HTML element mapped onto the board's four corners, so it stays sharp at any size.
-import { store } from './common.js?v=96630480';
+import { store } from './common.js?v=9603948d';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,8 +10,8 @@ if (film && plate) {
   const board = $('.board', plate), nameEl = $('#board-name'), input = $('#shop-name'), lit = $('.plate__lit', plate);
 
   // Corners of the sign face in the photo (720 x 1280), measured from the lit frame.
-  const FACE = [[119, 325], [583, 287], [588, 590], [104, 613]];
-  const BW = 1000, BH = 640; // the board element's own box, mapped onto the face
+  const FACE = [[64, 273], [657, 273], [657, 446], [64, 446]];
+  const BW = 1000, BH = 292; // the board element's own box, mapped onto the face
 
   // Homography from the board box to the face quad, as a CSS matrix3d.
   function solve(A, b) {
@@ -59,7 +59,7 @@ if (film && plate) {
   function fit() {
     nameEl.style.fontSize = '200px';
     const w = nameEl.scrollWidth || 1;
-    nameEl.style.fontSize = `${Math.min(230, 200 * (BW * 0.84) / w)}px`;
+    nameEl.style.fontSize = `${Math.min(190, 200 * (BW * 0.84) / w)}px`;
   }
   // A short flicker each time the name changes, like a tube catching.
   function buzz() {

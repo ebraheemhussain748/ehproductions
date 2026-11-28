@@ -1,5 +1,5 @@
 /* Ebraheem Hussain Productions. "Title card" design, November 2026.
-   Warm paper pages, night-black cinema blocks (nav, hero, films, contact, footer), one gold from the logo.
+   One night-black theme on every page (28 Nov 2026: no more paper/black jumps), one gold from the logo.
    Motion is transform and opacity only, and stops under prefers-reduced-motion.
    Sections: fonts and tokens · base · type · buttons · nav · footer · motion · home · cards · shop ·
    product · list drawer · forms · legal · admin · print · plan builder */
@@ -10,26 +10,26 @@
 @font-face { font-family: "Instrument Sans"; src: url(../assets/fonts/font-text-600.woff2) format("woff2"); font-weight: 500 700; font-display: swap; }
 
 :root {
-  /* paper: the default surface of every page */
-  --bg: #f5f0e6;
-  --bg-alt: #eee7d8;
-  --surface: #fffdf8;
-  --raised: #f0e9db;
-  --raised-2: #e6dcc8;
-  --ink: #15120e;
-  --muted: #5d564b;
-  --faint: #81796c;
-  --line: #d6ccb8;
-  --hair: #e6decd;
+  /* night: the one surface of every page */
+  --bg: #0b0a08;
+  --bg-alt: #110f0c;
+  --surface: #151310;
+  --raised: #1d1a16;
+  --raised-2: #28241e;
+  --ink: #f3eee4;
+  --muted: #b3ac9f;
+  --faint: #8c867c;
+  --line: #322d26;
+  --hair: #231f1b;
   --gold: #d4af37;          /* fills: buttons, badges, bars */
-  --gold-hi: #7a5a10;       /* gold as text on this surface */
-  --gold-deep: #9a7624;
-  --gold-line: rgba(154, 118, 36, .36);
+  --gold-hi: #f0d27a;       /* gold as text on this surface */
+  --gold-deep: #c9a23a;
+  --gold-line: rgba(212, 175, 55, .34);
   --on-gold: #15120e;
-  --shadow: 32 28% 22%;
-  --wa-glyph: #1fa855;
-  --ok: #1d7a45;
-  --red: #b3261e;
+  --shadow: 30 30% 2%;
+  --wa-glyph: #25d366;
+  --ok: #5ccf8a;
+  --red: #ff7a6b;
   /* older names some scripts and the admin still use */
   --sc-canvas: var(--bg);
   --sc-surface: var(--surface);
@@ -44,9 +44,9 @@
   --r-xl: 36px;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --nav-h: 72px;
-  color-scheme: light;
+  color-scheme: dark;
 }
-/* night: the cinema blocks. Same token names, dark values, so every component works in both. */
+/* night blocks: the same dark values, kept so these parts stay dark even if :root changes. */
 .nav, .mobilemenu, .hero, .svc, .work, .close, .foot, .fab, .player, .about__card, .adm__side, .savebar, .plan-total, .toast, .night {
   --bg: #0b0a08;
   --bg-alt: #100e0c;
@@ -189,8 +189,8 @@ h3 { font: 600 1.16rem/1.3 var(--text); letter-spacing: -.01em; margin: 0 0 6px;
   .nav__row { height: 54px; padding: 0 6px 0 14px; }
   :root { --nav-h: 64px; }
 }
-/* Shop: the filter bar sticks under the nav, so the strip around the capsule is solid paper there. */
-.page-catalog .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #f5f0e6; pointer-events: none; }
+/* Shop: the filter bar sticks under the nav, so the strip around the capsule is solid there. */
+.page-catalog .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0b0a08; pointer-events: none; }
 .page-catalog .nav { padding-bottom: 4px; }
 /* Home: the hero slides under the floating bar. */
 .page-index main { margin-top: calc(var(--nav-h) * -1); }
@@ -279,7 +279,7 @@ h3 { font: 600 1.16rem/1.3 var(--text); letter-spacing: -.01em; margin: 0 0 6px;
 .plate { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; aspect-ratio: 9 / 16; }
 .plate__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .plate__lit, .board { opacity: 0; }
-.board { position: absolute; left: 0; top: 0; width: 1000px; height: 640px; transform-origin: 0 0; display: grid; place-items: center; mix-blend-mode: multiply; pointer-events: none; }
+.board { position: absolute; left: 0; top: 0; width: 1000px; height: 292px; transform-origin: 0 0; display: grid; place-items: center; mix-blend-mode: multiply; pointer-events: none; }
 .board__name { display: block; max-width: 92%; white-space: nowrap; font: 700 200px/1 var(--serif); letter-spacing: .02em; text-transform: uppercase; color: #2b1d12; opacity: .94; filter: blur(.5px); }
 .is-lit .plate__lit, .is-lit .board { animation: flick-on 1500ms linear both; }
 .is-on .plate__lit, .is-on .board { opacity: 1; }
@@ -324,7 +324,7 @@ h3 { font: 600 1.16rem/1.3 var(--text); letter-spacing: -.01em; margin: 0 0 6px;
 /* what we make: a bento of image tiles */
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(200px, 21vw, 270px); gap: clamp(10px, 1.4vw, 18px); }
 .svc { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; border-radius: var(--r-lg); padding: clamp(16px, 2vw, 26px); text-decoration: none; color: var(--ink); background: #0b0a08;
-  box-shadow: 0 2px 4px hsl(32 28% 22% / .18), 0 28px 50px -28px hsl(32 28% 22% / .6); transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
+  box-shadow: 0 2px 4px hsl(30 30% 2% / .18), 0 28px 50px -28px hsl(30 30% 2% / .6); transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
 .svc--a { grid-column: span 5; grid-row: span 2; }
 .svc--b { grid-column: span 4; }
 .svc--c { grid-column: span 3; }
@@ -341,7 +341,7 @@ h3 { font: 600 1.16rem/1.3 var(--text); letter-spacing: -.01em; margin: 0 0 6px;
 .svc__go { position: absolute; right: 16px; top: 16px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(243,238,228,.14); backdrop-filter: blur(8px); color: var(--ink); transition: transform 400ms var(--ease), background-color 300ms var(--ease), color 300ms var(--ease); }
 .svc__go .ico { transform: rotate(-45deg); }
 @media (hover: hover) and (pointer: fine) {
-  .svc:hover { transform: translateY(-5px); box-shadow: 0 2px 4px hsl(32 28% 22% / .2), 0 40px 60px -28px hsl(32 28% 22% / .75); }
+  .svc:hover { transform: translateY(-5px); box-shadow: 0 2px 4px hsl(30 30% 2% / .2), 0 40px 60px -28px hsl(30 30% 2% / .75); }
   .svc:hover::after { opacity: 1; }
   .svc:hover .svc__frame img { transform: scale(1.06); }
   .svc:hover .svc__go { background: var(--gold); color: var(--on-gold); transform: rotate(45deg); }
@@ -395,7 +395,7 @@ h3 { font: 600 1.16rem/1.3 var(--text); letter-spacing: -.01em; margin: 0 0 6px;
 .facts li { padding: 18px 18px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--hair); box-shadow: 0 1px 2px hsl(var(--shadow) / .06); }
 .facts b { display: block; font: 700 clamp(1.25rem, 1rem + .9vw, 1.8rem)/1.15 var(--serif); letter-spacing: .02em; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
 .facts span { font-size: 13.5px; color: var(--muted); }
-.about__card { position: relative; background: radial-gradient(120% 80% at 100% 0%, rgba(212,175,55,.16), transparent 55%), var(--bg); border-radius: var(--r-xl); padding: clamp(20px, 3vw, 34px); box-shadow: 0 2px 4px hsl(32 28% 22% / .2), 0 40px 80px -34px hsl(32 28% 22% / .7); }
+.about__card { position: relative; background: radial-gradient(120% 80% at 100% 0%, rgba(212,175,55,.16), transparent 55%), var(--bg); border-radius: var(--r-xl); padding: clamp(20px, 3vw, 34px); box-shadow: 0 2px 4px hsl(30 30% 2% / .2), 0 40px 80px -34px hsl(30 30% 2% / .7); }
 .about__card img { width: 100%; height: auto; border-radius: var(--r-md); margin-bottom: 24px; }
 .about__card h3 { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-hi); margin-bottom: 14px; }
 .awards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -811,7 +811,7 @@ a.fact__v { color: var(--gold-hi); text-decoration: none; }
 .pick__cost b { color: var(--ink); font-weight: 700; }
 .pick__actions { display: flex; gap: 8px; margin-top: auto; padding-top: 14px; }
 .plan-side { position: sticky; top: calc(var(--nav-h) + 20px); display: grid; gap: 14px; }
-.plan-total { background: radial-gradient(120% 80% at 100% 0%, rgba(212,175,55,.18), transparent 55%), var(--bg); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 10px; box-shadow: 0 30px 60px -34px hsl(32 28% 22% / .7); }
+.plan-total { background: radial-gradient(120% 80% at 100% 0%, rgba(212,175,55,.18), transparent 55%), var(--bg); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 10px; box-shadow: 0 30px 60px -34px hsl(30 30% 2% / .7); }
 .plan-total p { margin: 0; }
 .plan-total__val { font: 700 clamp(1.8rem, 1.3rem + 1.2vw, 2.3rem)/1.15 var(--text); letter-spacing: -.02em; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
 .plan-note { padding: 10px 14px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--gold) 16%, transparent); color: var(--gold-hi); font-size: 14px; }
@@ -870,7 +870,11 @@ a.fact__v { color: var(--gold-hi); text-decoration: none; }
 .ads-card__clip figcaption { margin-top: 6px; font-size: 12px; color: var(--faint); }
 
 /* ---------- looping clips (28 Nov 2026): hero film, video tiles, samples rail ---------- */
-.hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .3; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 96%); mask-image: linear-gradient(to bottom, #000 50%, transparent 96%); }
+.hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .55; pointer-events: none;
+  /* fades out at the bottom, and stays dim behind the headline so the signs show on the right */
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 96%), linear-gradient(to right, rgba(0,0,0,.28), rgba(0,0,0,.42) 42%, #000 72%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 96%), linear-gradient(to right, rgba(0,0,0,.28), rgba(0,0,0,.42) 42%, #000 72%); mask-composite: intersect; }
+@media (max-width: 900px) { .hero__bg { opacity: .32; } }
 .hero__bgnote { position: absolute; left: 16px; bottom: 62px; z-index: 3; margin: 0; font: 600 10px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: rgba(243,238,228,.5); }
 .svc__frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .svc .film__ai { top: 16px; left: 16px; }
@@ -878,8 +882,18 @@ a.fact__v { color: var(--gold-hi); text-decoration: none; }
 .svc__frame--phone video { width: auto; height: 78%; aspect-ratio: 9 / 16; border-radius: 22px; border: 5px solid #24211c; box-shadow: 0 0 0 1px rgba(240,210,122,.25), 0 24px 50px -20px #000; }
 .samples__rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(190px, 1fr); gap: clamp(12px, 1.4vw, 18px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
 .sample { position: relative; margin: 0; scroll-snap-align: start; }
-.sample video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r-md); background: #0b0a08; box-shadow: 0 24px 50px -30px hsl(32 28% 22% / .8); }
+.sample video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r-md); background: #0b0a08; box-shadow: 0 24px 50px -30px hsl(30 30% 2% / .8); }
 .sample figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
 .sample figcaption b { display: block; color: var(--ink); font: 700 1.05rem/1.2 var(--serif); letter-spacing: .02em; }
 .samples__foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(20px, 3vw, 32px); }
 @media (max-width: 720px) { .samples__rail { grid-auto-columns: 58%; } .hero__bgnote { bottom: 56px; } }
+
+/* Signs film (28 Nov): one wide film; the scene names under it follow the film and jump to a scene. */
+.signfilm__frame { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; background: #050404; box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 40px 80px -40px #000; }
+.signfilm__frame video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 74svh; object-fit: cover; }
+.signfilm__steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.signfilm__steps button { width: 100%; text-align: left; padding: 12px 14px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.3; cursor: pointer; transition: border-color 200ms var(--ease), color 200ms var(--ease), background-color 200ms var(--ease); }
+.signfilm__steps b { display: block; margin-bottom: 6px; font: 700 12px/1 var(--text); letter-spacing: .14em; color: var(--gold-hi); }
+.signfilm__steps button:hover { color: var(--ink); }
+.signfilm__steps button[aria-current="true"] { border-color: var(--gold-line); color: var(--ink); background: color-mix(in oklab, var(--gold) 12%, var(--surface)); }
+@media (max-width: 720px) { .signfilm__steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .signfilm__steps li { scroll-snap-align: start; } }

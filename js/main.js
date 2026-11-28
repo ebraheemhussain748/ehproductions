@@ -1,10 +1,10 @@
 // Home page.
-import { CONTACT, WORK, FAQ, CREDENTIALS } from './data/site-data.js?v=96630480';
-import { CATEGORIES, ITEMS } from './data/catalog-data.js?v=96630480';
-import { icon } from './icons.js?v=96630480';
-import { fb, configured } from './firebase.js?v=96630480';
-import { $, $$, el, initChrome, CAT, byId, site, ready, reveal, store, recentlySent, markSent, cleanName, cleanPhone, cleanEmail } from './common.js?v=96630480';
-import { card, price } from './shop.js?v=96630480';
+import { CONTACT, WORK, FAQ, CREDENTIALS } from './data/site-data.js?v=9603948d';
+import { CATEGORIES, ITEMS } from './data/catalog-data.js?v=9603948d';
+import { icon } from './icons.js?v=9603948d';
+import { fb, configured } from './firebase.js?v=9603948d';
+import { $, $$, el, initChrome, CAT, byId, site, ready, reveal, store, recentlySent, markSent, cleanName, cleanPhone, cleanEmail } from './common.js?v=9603948d';
+import { card, price } from './shop.js?v=9603948d';
 
 await ready;
 

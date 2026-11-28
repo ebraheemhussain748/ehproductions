@@ -1,10 +1,10 @@
 // Product page: product?id=<product id>
-import { DELIVERY, ITEMS, SOURCES } from './data/catalog-data.js?v=96630480';
-import { DETAILS } from './data/details.js?v=96630480';
-import { img } from './data/photos.js?v=96630480';
-import { icon } from './icons.js?v=96630480';
-import { $, $$, el, wa, initChrome, CAT, byId, productUrl, ready } from './common.js?v=96630480';
-import { card, price, currency, addButton, askText } from './shop.js?v=96630480';
+import { DELIVERY, ITEMS, SOURCES } from './data/catalog-data.js?v=9603948d';
+import { DETAILS } from './data/details.js?v=9603948d';
+import { img } from './data/photos.js?v=9603948d';
+import { icon } from './icons.js?v=9603948d';
+import { $, $$, el, wa, initChrome, CAT, byId, productUrl, ready } from './common.js?v=9603948d';
+import { card, price, currency, addButton, askText } from './shop.js?v=9603948d';
 
 await ready;
 initChrome();

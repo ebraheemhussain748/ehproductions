@@ -60,6 +60,27 @@ if (clips.length && !reduce && 'IntersectionObserver' in window) {
   clips.forEach(v => vo.observe(v));
 }
 
+// Signs film: the scene names under it follow the film (5 scenes, one every 3.5 s) and jump to a scene.
+document.querySelectorAll('video[data-scenes]').forEach(v => {
+  const steps = [...v.closest('section').querySelectorAll('[data-at]')];
+  let cur = 0;
+  const strip = steps[0]?.closest('ol');
+  const mark = k => {
+    steps[cur].removeAttribute('aria-current'); steps[k].setAttribute('aria-current', 'true'); cur = k;
+    // On a phone the names scroll sideways: keep the current one in view (sideways only, never the page).
+    if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: steps[k].parentElement.offsetLeft - strip.offsetLeft, behavior: 'smooth' });
+  };
+  v.addEventListener('timeupdate', () => {
+    const k = Math.floor((v.currentTime + 0.5) / 3.5) % steps.length;
+    if (k !== cur) mark(k);
+  });
+  steps.forEach((b, k) => b.addEventListener('click', () => {
+    if (!v.src) v.src = v.dataset.src;
+    v.currentTime = +b.dataset.at;
+    mark(k);
+  }));
+});
+
 const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 24);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
